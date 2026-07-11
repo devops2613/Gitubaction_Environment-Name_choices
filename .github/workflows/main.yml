@@ -1,0 +1,24 @@
+name: Environment Deployment
+
+on:
+  workflow_dispatch:
+    inputs:
+      environment:
+        description: "Select deployment environment"
+        type: choice
+        options:
+          - dev
+          - qa
+          - prod
+
+run-name: Deploy to ${{ inputs.environment }}
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Show Environment
+        run: echo "Deploying to ${{ inputs.environment }} environment"
